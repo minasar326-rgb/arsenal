@@ -11,7 +11,7 @@
 <main class="wrap">
 <section class="hero"><span class="pill" data-ar="أداة ويب حقيقية" data-en="Real web tool"></span>
 <h1 data-ar="محقق الأدلة الرقمية" data-en="Digital Forensics Investigator"></h1>
-<p data-ar="ارفع ملفات أو سجلات (auth.log, access.log) أو صور، وهتطلعلك الهاشات وبيانات الملفات (EXIF) وخط زمني ونتائج مشبوهة. كل التحليل بيحصل في جهازك." data-en="Drop files or logs (auth.log, access.log) or photos to get hashes, file metadata (EXIF), a timeline and suspicious findings. All analysis runs on your device."></p></section>
+<p data-ar="ارفع ملفات أو سجلات (auth.log, access.log) أو صور، وهتطلعلك الهاشات وبيانات الملفات (EXIF) وخط زمني ونتائج مشبوهة ومؤشرات اختراق (IOCs) مستخرجة واشتباهات إخفاء بيانات. كل التحليل بيحصل في جهازك." data-en="Drop files or logs (auth.log, access.log) or photos to get hashes, file metadata (EXIF), a timeline, suspicious findings, extracted IOCs and steganography hints. All analysis runs on your device."></p></section>
 <div class="priv" data-ar="🔒 خصوصية: الملفات ما بتتبعتش لأي سيرفر ولا بتتخزن. الأداة بتقرأها فقط (قراءة فقط) جوه المتصفح. استخدمها على أدلة مصرّح لك بفحصها فقط." data-en="🔒 Privacy: files never leave your browser and are never stored. They are only read (read-only) inside the page. Use on evidence you are authorized to examine."></div>
 <div class="drop" id="drop">
 <div style="font-size:2.2rem">📂</div>
@@ -32,6 +32,7 @@
 <div class="tabs" id="tabs">
 <button data-t="find" class="on" data-ar="النتائج" data-en="Findings"></button>
 <button data-t="tl" data-ar="الخط الزمني" data-en="Timeline"></button>
+<button data-t="ioc" data-ar="مؤشرات الاختراق" data-en="IOCs"></button>
 <button data-t="files" data-ar="الملفات والهاشات" data-en="Files & hashes"></button></div>
 <div id="t-find"></div>
 <div id="t-tl" hidden><div class="row" style="justify-content:flex-start;margin:0 0 10px">
@@ -39,6 +40,7 @@
 <select id="srcf"><option value="">*</option></select></div>
 <div class="tblwrap"><table><thead><tr><th data-ar="الوقت (UTC)" data-en="Time (UTC)"></th><th data-ar="المصدر" data-en="Source"></th><th data-ar="النوع" data-en="Type"></th><th data-ar="التفاصيل" data-en="Details"></th></tr></thead><tbody id="tlb"></tbody></table></div>
 <p id="tlcount" style="color:var(--mut)"></p></div>
+<div id="t-ioc" hidden><p style="color:var(--mut)" data-ar="عناوين IP عامة وروابط وإيميلات مستخرجة من الملفات (تنفيذيات، سكربتات، مستندات، قواعد بيانات)." data-en="Public IPs, URLs and emails extracted from files (executables, scripts, documents, databases)."></p><div class="tblwrap"><table><thead><tr><th data-ar="النوع" data-en="Type"></th><th data-ar="القيمة" data-en="Value"></th><th data-ar="المصدر" data-en="Found in"></th></tr></thead><tbody id="iocb"></tbody></table></div></div>
 <div id="t-files" hidden><div class="tblwrap"><table><thead><tr><th data-ar="الملف" data-en="File"></th><th data-ar="النوع الحقيقي" data-en="Real type"></th><th data-ar="الحجم" data-en="Size"></th><th>SHA-256</th><th>SHA-1</th><th data-ar="بيانات مضمّنة" data-en="Embedded metadata"></th></tr></thead><tbody id="flb"></tbody></table></div></div>
 </section>
 <p style="color:var(--mut);font-size:.88rem;margin:30px 0" data-ar="ملاحظة: المتصفح مش بيدّي صلاحيات الملف (SUID) ولا وقت الإنشاء/الوصول، فالخط الزمني هنا بيعتمد على وقت التعديل وبيانات الملف والسجلات. للتحليل الأعمق حمّل النسخة الكاملة من GitHub." data-en="Note: browsers do not expose file permissions (SUID) or creation/access times, so the timeline uses modification time, embedded metadata and logs. For deeper analysis use the full desktop tool from GitHub."></p>
